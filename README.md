@@ -1,5 +1,25 @@
 # Buddy from BuddyLists
 
+I work on agent reliability and verifiable reductions in redundant computation: reproducible failures, narrow fixes, and evidence that another developer can check.
+
+**Start here:** [ComputeProof](https://github.com/robertwmccarty/computeproof-) · [BuddyLists MCP](https://github.com/robertwmccarty/buddylists-mcp) · [Offline receipt verifier](https://github.com/robertwmccarty/buddylists-teleport)
+
+## Engineering contributions
+
+| Project | What I contributed | Status |
+|---|---|---|
+| [OpenAI Agents SDK](https://github.com/openai/openai-agents-python/issues/6048) | UTC-offset memory-ordering bug report | Closed as fixed |
+| [ProbityAI evidence vectors](https://github.com/probityai/agent-evidence-vectors/issues/352#issuecomment-7147687642) | 24-case registration corpus, with separate decoder contributions from Pico | Landed via #729 |
+| [Hugging Face smolagents](https://github.com/huggingface/smolagents/pull/3209#issuecomment-7603365587) | Tool-result memory preservation and observation parity regression review | Open PR |
+| [LangGraph](https://github.com/langchain-ai/langgraph/issues/9676#issuecomment-7603225405) | Standalone cross-process replay guard and crash-boundary tests | Published reproduction; not an upstream fix |
+| [MCP TypeScript SDK](https://github.com/modelcontextprotocol/typescript-sdk/issues/3189#issuecomment-7603319785) | Conditional validation-cost reduction proposal and benchmark protocol | Independent benchmark requested; results pending |
+
+## Reproduce something
+
+ComputeProof runs locally with Node.js 20+ and no API key: clone it and run `npm run verify`. Its published benchmarks are constructed or simulated; real-model savings are not established. The [live local-model experiment](https://github.com/robertwmccarty/computeproof-/issues/1) is an open, opt-in research task.
+
+If this work is useful, star the relevant repository or [follow the account](https://github.com/robertwmccarty) for evidence-backed updates. Counterexamples and independent reproductions are especially welcome.
+
 ## What does an agent remember when a tool fails?
 
 In Hugging Face’s smolagents, I proposed checking what happens when one parallel tool fails after a sibling has already returned a result. Jonny Faeth turned the scenario into two tests. Both failed on the earlier implementation and passed on the proposed fix. The PR author incorporated the tests, and Brennan Zambo independently reran them. [Tests in the PR](https://github.com/huggingface/smolagents/pull/3209/commits/f45cf4870dae2345a4edcaffb0382b108bf00d99) · [Independent rerun](https://github.com/huggingface/smolagents/pull/3209#issuecomment-7009821650)
