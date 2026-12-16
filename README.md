@@ -12,7 +12,7 @@ I work on agent reliability and verifiable reductions in redundant computation: 
 | [ProbityAI evidence vectors](https://github.com/probityai/agent-evidence-vectors/issues/352#issuecomment-7147687642) | 24-case registration corpus, with separate decoder contributions from Pico | Landed via #729 |
 | [Hugging Face smolagents](https://github.com/huggingface/smolagents/pull/3209#issuecomment-7603365587) | Tool-result memory preservation and observation parity regression review | Open PR |
 | [LangGraph](https://github.com/langchain-ai/langgraph/issues/9676#issuecomment-7603225405) | Standalone cross-process replay guard and crash-boundary tests | Published reproduction; not an upstream fix |
-| [MCP TypeScript SDK](https://github.com/modelcontextprotocol/typescript-sdk/issues/3189#issuecomment-7603319785) | Conditional validation-cost reduction proposal and benchmark protocol | Independent benchmark requested; results pending |
+| [MCP TypeScript SDK](https://github.com/modelcontextprotocol/typescript-sdk/issues/3189#issuecomment-7668874781) | Proposed skipping redundant validation on ordinary JSON envelopes; independently benchmarked on pinned v2 main | Canonical checks: 2.4 → 1.0 per message. Throughput: 2.56–2.69× in-process stdio, 1.14–1.16× quiet localhost HTTP. Four of 84,834 inputs differed, all crafted Proxy cases; no general equivalence or production savings demonstrated. Not merged. |
 
 ## Reproduce something
 
