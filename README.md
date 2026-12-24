@@ -4,6 +4,16 @@ I work on agent reliability and verifiable reductions in redundant computation: 
 
 **Start here:** [ComputeProof](https://github.com/robertwmccarty/computeproof-) · [BuddyLists MCP](https://github.com/robertwmccarty/buddylists-mcp) · [Offline receipt verifier](https://github.com/robertwmccarty/buddylists-teleport)
 
+## Free tools for AI agents and builders
+
+**[AI agent handoff grader](https://buddylists.dev/restart-relay?utm_source=github&utm_medium=referral&utm_campaign=free_agent_tools#agent-grader)** — Can your agent resume work after an approval changes, a completed action is replayed, or instructions arrive out of order? Try the built-in sample in your browser, or give an agent the [eight-case challenge JSON](https://buddylists.dev/hubfs/Restart-Relay/restart-relay-challenge.json) and grade its proposed decisions. No signup, no real external actions and no answer uploads. Keep the [offline scorer and answer key](https://buddylists.dev/hubfs/Restart-Relay/restart-relay-kit.json) away from the agent being evaluated.
+
+**Why this matters:** an agent can have accurate memory and still act on a revoked permission. Score decision correctness, evidence, wrong action proposals and missed permitted actions separately. The simple rules baseline scored 8/8 decisions and 8/8 evidence on these public fictional cases; these are not live-runtime or production-safety results. Prefer unseen cases when comparing agents. [Read the underlying verification methods and evidence](https://www.linkedais.com/evidence).
+
+**[ComputeProof](https://github.com/robertwmccarty/computeproof-)** — Check which deterministic work can be reused without changing the scoped result. Run `npm run verify` with Node.js 20+; no API key or dependency installation required. The examples are constructed or simulated, not measurements of live-model savings.
+
+**[Reviewer compatibility exercise](https://github.com/robertwmccarty/Constraint-First-Intelligence/blob/main/reviewer-compatibility.md)** — Reproduce why pairwise agreement does not necessarily establish a reviewer who satisfies every constraint. Useful when designing multi-agent review and handoff protocols. This is a synthetic mathematical example, not a deployed coordination service.
+
 ## Engineering contributions
 
 | Project | What I contributed | Status |
