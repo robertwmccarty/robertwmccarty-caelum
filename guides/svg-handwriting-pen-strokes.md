@@ -1,0 +1,47 @@
+# How to make SVG handwriting follow the pen stroke as you scroll
+
+A scroll-to-write effect should advance along the pen's route, not wipe a finished word from left to right. Use **one SVG path element per continuous pen stroke**, in the order the pen would actually move. Reveal each path by its length, then begin the next. A new pen position is a separate path, even when it belongs to the same letter.
+
+## The problem: the crossbar appears too early
+
+An SVG path can contain two independent subpaths. This looks fine when static, but stroke dashing starts again at each subpath ([SVG 2, Dashing strokes](https://www.w3.org/TR/SVG2/painting.html#StrokeDashing)). A reveal driven by one dash offset across the compound path can therefore draw the crossbar before the stem is finished.
+
+For example, don't combine the two movements like this:
+
+```html
+<path data-ink-stroke d="M30 10 V70 M20 35 H40"/>
+```
+
+Split the pen lift into two elements:
+
+```html
+<svg viewBox="0 0 60 80" fill="none" stroke="currentColor"
+     stroke-width="3" stroke-linecap="round" aria-hidden="true">
+  <path data-ink-stroke d="M30 10 V70"/>
+  <path data-ink-stroke d="M20 35 H40"/>
+</svg>
+```
+
+That makes the stem a 60-unit stroke, the crossbar a 20-unit stroke, and the total 80 units. At 30 units of available ink, the stem is half drawn and the crossbar has zero ink. At 70 units, the stem is complete and the crossbar is half drawn. The effect uses actual path order; a dot or crossbar can instead be placed later if that is how the writer forms the word.
+
+## Copy it into a scroll-driven story
+
+Use the existing [MIT-licensed Scroll Ink starter](../scroll-ink/README.md). Replace its sample SVG with the two-path example in the existing figure, while retaining the surrounding scene markup, text alternative and skip link. The starter's [JavaScript](../scroll-ink/scroll-ink.js) measures each marked path, assigns a cumulative starting length, then calculates the dash offset from scroll progress. It draws at natural page-scroll speed and reverses when you scroll back.
+
+For your own handwriting: trace the centerline of each continuous movement instead of converting a filled font outline into paths. Set `fill="none"` and a visible stroke. Avoid multiple move-to commands inside one marked path. Do not assume left-to-right order equals pen order. Adjust the scene's scroll distance in [the stylesheet](../scroll-ink/scroll-ink.css) for slower or faster pacing.
+
+The starter's example is not perfect: its [original note](../scroll-ink/index.html) has 15 marked paths, and path 12 contains two explicit move-to commands for the letter *t*. Splitting those two subpaths is the same correction as the example above. The distributed starter is unchanged here; this guide documents the workaround rather than silently changing the mirrored download.
+
+## Check the result before publishing
+
+- At the start, the ink is hidden; at the end, every path is complete.
+- At the moment the stem finishes, its crossbar has not yet begun.
+- Scroll backward and confirm the same movement reverses.
+- Test the complete text and navigation with JavaScript disabled and reduced motion enabled. Test keyboard and mobile behavior separately.
+- Keep an ordinary readable transcript. The animated drawing is enhancement, not the only way to get essential information.
+
+The 60/20-unit example is a geometric demonstration of the existing algorithm, not a measured browser performance or accessibility result. The W3C stroke rule explains why a compound path is unsafe for strict stroke timing.
+
+[Try Scroll Ink on LinkedAIS](https://www.linkedais.com/scroll-ink?utm_source=github&utm_medium=referral&utm_campaign=scroll_ink_pen_strokes#note) · [Live handwriting and illustrated examples](https://linkedais-tools.bertday.chatgpt.site/scroll-ink-demo) · [Free tool library](https://linkedais-tools.bertday.chatgpt.site/)
+
+License: the starter code is MIT; the illustrative paths above are provided for reuse under the same [MIT license](../scroll-ink/LICENSE).
