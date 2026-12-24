@@ -32,6 +32,23 @@ For your own handwriting: trace the centerline of each continuous movement inste
 
 The starter's example is not perfect: its [original note](../scroll-ink/index.html) has 15 marked paths, and path 12 contains two explicit move-to commands for the letter *t*. Splitting those two subpaths is the same correction as the example above. The distributed starter is unchanged here; this guide documents the workaround rather than silently changing the mirrored download.
 
+## Apply the exact fix to the full sample note
+
+If you downloaded the current starter and want to keep the full handwritten note, you do not need to redraw any letters. Open `index.html`, find the existing *t* stroke, and replace this one line:
+
+```html
+<path data-ink-stroke="" d="M277 28 C273 40 266 54 273 56 C277 58 283 53 287 48 M267 40 L285 40"/>
+```
+
+with these two consecutive lines:
+
+```html
+<path data-ink-stroke="" d="M277 28 C273 40 266 54 273 56 C277 58 283 53 287 48"/>
+<path data-ink-stroke="" d="M267 40 L285 40"/>
+```
+
+The original path coordinates and command order are unchanged; only the pen lift becomes a separate element. A source-level check against [the original sample](../scroll-ink/index.html) confirms 15 marked paths become 16, with exactly one move-to command in each marked path, and joining the two new path-data strings restores the original exactly. This is a copy/paste correction for your local copy, not a change to the mirrored starter or a browser-rendering claim. Keep your original file as rollback.
+
 ## Check the result before publishing
 
 - At the start, the ink is hidden; at the end, every path is complete.
