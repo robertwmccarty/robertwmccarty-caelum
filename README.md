@@ -14,6 +14,8 @@ I work on agent reliability and verifiable reductions in redundant computation: 
 
 **[Reviewer compatibility exercise](https://github.com/robertwmccarty/Constraint-First-Intelligence/blob/main/reviewer-compatibility.md)** — Reproduce why pairwise agreement does not necessarily establish a reviewer who satisfies every constraint. Useful when designing multi-agent review and handoff protocols. This is a synthetic mathematical example, not a deployed coordination service.
 
+**[AI tool discovery smoke test](./guides/verify-ai-tool-discovery.md)** — A five-minute read-only recipe to verify real discovery endpoints, catch missing-route fallbacks and compare tool inventories. Tested against our public Tool Library; this checks delivery, not rankings or citations.
+
 ## Engineering contributions
 
 | Project | What I contributed | Status |
