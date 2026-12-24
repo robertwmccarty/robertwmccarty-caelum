@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scroll Ink: Make handwriting appear as you scroll</title>
+<meta name="description" content="A free, dependency-free HTML, CSS and JavaScript starter that reveals SVG handwriting as you scroll. Try a note, copy it into a story, and keep an accessible text fallback.">
+<link rel="stylesheet" href="scroll-ink.css">
+<style>
+:root{color-scheme:dark;--ground:#18221d;--cream:#fff7e4;--soft:#c6d0be;--line:#617363}
+*{box-sizing:border-box}body{margin:0;background:var(--ground);color:var(--cream);font:clamp(1rem,2.2vw,1.16rem)/1.65 Georgia,serif}
+main{max-inline-size:52rem;margin:auto;padding:clamp(1.2rem,5vw,3.8rem)}
+.topline,.kicker,.action{font:600 .78rem/1.4 system-ui,sans-serif;letter-spacing:.11em;text-transform:uppercase}
+.topline{display:flex;align-items:center;justify-content:space-between;gap:.8rem;border-block-end:1px solid var(--line);padding-block-end:.8rem}
+h1,h2,p{margin:0 0 1rem}h1{font-weight:400;font-size:clamp(2.9rem,10vw,6.1rem);letter-spacing:-.055em;line-height:.97;max-width:9ch;margin-block:1.7rem 1.1rem}
+h2{font-weight:400;font-size:clamp(1.78rem,4vw,2.6rem);letter-spacing:-.025em;line-height:1.15}
+a{color:inherit;text-underline-offset:.22em}a:focus-visible{outline:2px solid #fff0ae;outline-offset:5px}
+.intro{max-width:40ch}.soft{color:var(--soft)}.actions{display:flex;gap:.7rem 1.2rem;flex-wrap:wrap;margin:1.4rem 0}
+.ink-paper{background:repeating-linear-gradient(-5deg,#eee0b4 0,#f7e9c8 14px,#f6e7c4 23px);color:#283525;max-width:34rem;width:100%;margin:auto;padding:clamp(1.12rem,5vw,2.8rem);box-shadow:0 1.6rem 4rem #0005;transform:rotate(-1deg);border-radius:2px 5px 2px 7px}
+.ink-paper svg{color:#263524;margin-top:1rem}.ink-paper p{margin:0}
+.ink-note-end{max-width:36ch;margin:1.7rem auto 3rem;color:var(--soft);text-align:center}
+.answer{margin-block:2rem;border-block-start:1px solid var(--line);padding-top:2rem}
+code{font-size:.9em;overflow-wrap:anywhere}.footer{margin-top:2rem;border-block-start:1px solid var(--line);padding-top:1rem}
+</style>
+<script src="scroll-ink.js" defer></script>
+</head>
+<body>
+<main>
+<header>
+<div class="topline"><span>Scroll Ink</span><a href="#use">Get the kit</a></div>
+<h1>Write a line by scrolling.</h1>
+<p class="intro">Scroll Ink is a free, dependency-free starter for making handwriting appear as you scroll. It reveals actual SVG strokes, not a video or typed-on text.</p>
+<nav aria-label="Demo shortcuts" class="actions"><a class="action" href="#note">Try the note ↓</a> <a class="action" href="#plain-note">Skip to the text</a></nav>
+</header>
+<section id="note" data-scroll-ink aria-label="Scroll-to-write demo">
+<div class="ink-lock">
+<figure class="ink-paper">
+<p class="kicker" aria-hidden="true">A note by the door</p>
+<figcaption class="ink-only">Leave a light on.</figcaption>
+<svg viewBox="0 0 334 77" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round">
+<path data-ink-stroke="" d="M12 52 C33 44 47 12 35 8 C23 4 23 28 20 44 C17 58 7 59 7 54 C7 49 20 51 26 54 C32 57 41 57 47 50"/>
+<path data-ink-stroke="" d="M47 50 C57 49 61 39 55 39 C47 39 44 54 50 55 C57 58 64 52 67 47"/>
+<path data-ink-stroke="" d="M83 39 C77 36 70 41 68 50 C65 59 76 57 81 46 L84 39 C81 46 79 55 85 55 C90 55 93 50 95 44"/>
+<path data-ink-stroke="" d="M95 44 C99 35 101 37 99 44 C96 54 97 59 102 54 C106 51 110 42 111 38 C109 45 113 49 120 46"/>
+<path data-ink-stroke="" d="M119 47 C128 47 134 39 128 38 C120 36 116 51 122 54 C127 57 135 53 139 49"/>
+<path data-ink-stroke="" d="M165 39 C158 36 151 42 150 51 C149 59 159 57 164 46 L167 39 C164 47 162 54 167 55 C172 55 176 52 179 49"/>
+<path data-ink-stroke="" d="M190 48 C205 38 215 10 208 9 C202 9 191 33 189 49 C187 61 198 56 205 46"/>
+<path data-ink-stroke="" d="M207 42 C203 48 202 55 207 56 C211 56 216 50 219 46"/>
+<path data-ink-stroke="" d="M211 32 l1.4 -.5"/>
+<path data-ink-stroke="" d="M232 39 C225 36 218 44 218 51 C218 59 228 55 232 46 L235 39 C231 55 225 71 216 69 C207 65 225 57 240 48"/>
+<path data-ink-stroke="" d="M240 48 C253 39 264 11 259 10 C252 10 243 31 239 55 C243 46 252 37 256 41 C260 44 250 56 256 56 C261 56 264 50 268 45"/>
+<path data-ink-stroke="" d="M277 28 C273 40 266 54 273 56 C277 58 283 53 287 48 M267 40 L285 40"/>
+<path data-ink-stroke="" d="M302 41 C295 37 287 45 287 52 C287 59 295 56 300 51 C305 44 304 40 300 40 C299 47 306 49 311 44"/>
+<path data-ink-stroke="" d="M310 45 C314 36 316 40 313 49 L311 55 C318 43 325 39 326 44 C326 48 320 56 325 56 C329 56 331 53 332 52"/>
+<path data-ink-stroke="" d="M333 57 l.5 .2"/>
+</svg>
+</figure>
+</div>
+</section>
+<p id="plain-note" tabindex="-1" class="ink-note-end">The note says: “Leave a light on.”</p>
+<section class="answer" id="use">
+<h2>How do I make handwriting appear as I scroll?</h2>
+<p>Draw the lettering as ordered, single-line SVG paths. Scroll Ink measures each path and reveals it in order by changing its stroke dash offset as the section moves through the viewport. Scroll backward and the handwriting rewinds. It never intercepts scrolling.</p>
+<p><a href="README.md">Integration guide</a> · <a href="tool.json">Machine-readable description</a></p>
+<h2>Can I use my own handwriting or drawing?</h2>
+<p>Yes. Replace the example SVG paths with your own centerline strokes and update the plain-text transcript. It doesn’t convert typed text to handwriting. No dependencies, accounts, or backend are required.</p>
+<h2>What happens without motion or JavaScript?</h2>
+<p>The full lettering is shown without animation, and the note is available as text. The demo also has a skip link. Nothing essential to a story should require scrolling the effect.</p>
+</section>
+<p class="footer soft">An independent starter for web stories, essays and interactive notes. No analytics, autoplay or third-party assets.</p>
+</main>
+</body>
+</html>

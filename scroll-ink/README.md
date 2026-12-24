@@ -1,0 +1,14 @@
+# Scroll Ink: make handwriting appear as you scroll
+
+Scroll Ink is a free, dependency-free starter that draws ordered SVG handwriting strokes as the reader scrolls. It works with ordinary page scrolling, reverses naturally on scroll back, and shows the completed note when motion is reduced or JavaScript is unavailable.
+
+## Try it / integrate it
+
+1. Unzip and open `index.html` directly in a modern browser.
+2. Copy `scroll-ink.css` and `scroll-ink.js` into your project. Include the stylesheet and load the script with `defer`.
+3. Copy the example `[data-scroll-ink]` section with its `.ink-lock` child. Replace the SVG with your own ordered single-line paths marked `data-ink-stroke`. Use stroked paths, not filled text outlines. Split multi-stroke letters into separate paths to dictate their order.
+4. Replace the plain-text transcript and the figure caption with your own note. Keep the skip link if the scene takes up significant scroll distance.
+5. Change the scroll distance in `scroll-ink.css` to tighten or extend the reveal. Avoid overflow containers around the sticky scene unless intentionally testing nested scroll.
+6. Before releasing an adaptation, test mobile Safari and Android, keyboard and screen reader navigation, prefers-reduced-motion, and JavaScript disabled.
+
+This is an animation helper, not a handwriting generator. The kit makes no network calls of its own. It ships with original vector lettering and a fictional one-line note; no manuscript or handwriting samples are included. Browse the static [tool description](tool.json) for discovery and reuse.

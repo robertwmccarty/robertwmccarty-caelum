@@ -1,0 +1,26 @@
+{
+  "name": "Scroll Ink",
+  "version": "0.1.0",
+  "description": "Make handwriting write itself on scroll using ordered single-line SVG strokes, vanilla JavaScript, and CSS. The free starter works offline.",
+  "use_cases": [
+    "scroll-to-write letter",
+    "scroll-triggered handwriting",
+    "line-drawing reveal for digital stories"
+  ],
+  "demo": "index.html",
+  "documentation": "README.md",
+  "integration_files": [
+    "scroll-ink.js",
+    "scroll-ink.css"
+  ],
+  "dependencies": [],
+  "requires_account": false,
+  "requires_server": false,
+  "generates_handwriting": false,
+  "accessibility": {
+    "reduced_motion": "show completed note without motion",
+    "javascript_disabled": "show completed writing and plain-text transcript",
+    "scroll_hijacking": false
+  },
+  "license": "MIT"
+}

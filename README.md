@@ -34,4 +34,4 @@ Pick a supported calendar and compare its business-day calculations with a secon
 
 ## Free tools for interactive reading and visual storytelling
 
-[Scroll Ink](https://linkedais-tools.bertday.chatgpt.site/scroll-ink-demo) reveals handwriting and drawings as a reader scrolls. Try the live handwriting, baseball scorecard and illustration examples. Developers can copy the [MIT-licensed starter source](https://linkedais-tools.bertday.chatgpt.site/#starter-source) without signup, and explore the other free browser tools at the [LinkedAIS Tool Library](https://linkedais-tools.bertday.chatgpt.site/).
+[Scroll Ink](https://linkedais-tools.bertday.chatgpt.site/scroll-ink-demo) reveals handwriting and drawings as a reader scrolls. Try the live handwriting, baseball scorecard and illustration examples. Developers can copy the [MIT-licensed starter source](https://linkedais-tools.bertday.chatgpt.site/#starter-source) without signup or browse the [same seven-file starter directly on GitHub](./scroll-ink/README.md), and explore the other free browser tools at the [LinkedAIS Tool Library](https://linkedais-tools.bertday.chatgpt.site/).
