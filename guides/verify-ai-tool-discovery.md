@@ -65,6 +65,38 @@ Read-only requests on December 24, 2026:
 
 The commands above were run against the public endpoints. These are our own QA requests, not external users. The check does not measure indexing, citations, rankings, traffic, actual independent agent use, security, complete accessibility or model behavior.
 
+
+### Worked example: HTTP 200 can still mean the old release
+
+A missing-route test catches a generic fallback, but an older *valid* document can also return 200. When we added the [free agent engineering resource index](../tools/agent-tools.json) on December 24, 2026, we checked the exact public version, not merely its HTTP status.
+
+The pinned [old README](https://github.com/robertwmccarty/robertwmccarty-caelum/blob/87bd0b249a1ddbee23455189870cc52483aa5285/README.md) and [updated README](https://github.com/robertwmccarty/robertwmccarty-caelum/blob/19e735246e6d9be817a513ff20291273c17863e6/README.md) both returned 200 as raw text. The old version lacked the inventory link; the new one contained it. This is a deliberately selected earlier revision, **not** evidence of a cache fault or stale public edge.
+
+Reproduce the negative and positive controls locally with Python 3, using the two immutable commit IDs:
+
+```python
+from hashlib import sha256
+from urllib.request import urlopen
+
+base = "https://raw.githubusercontent.com/robertwmccarty/robertwmccarty-caelum/"
+link = b"](./tools/agent-tools.json)"
+cases = [
+    ("87bd0b249a1ddbee23455189870cc52483aa5285",
+     "661556d27317758cd5ddf58887a28d00b0302d9568104354326e093e6b14f93a", False),
+    ("19e735246e6d9be817a513ff20291273c17863e6",
+     "c58d9bc177c58bed08036eb99d5d1c7898ada88ca1fdfd976e751b19674fdb23", True),
+]
+for ref, expected_digest, expected_link in cases:
+    with urlopen(base + ref + "/README.md", timeout=20) as response:
+        data = response.read()
+        assert response.status == 200
+    assert sha256(data).hexdigest() == expected_digest
+    assert (link in data) == expected_link
+    print(ref[:12], "new link present:", link in data)
+```
+
+At the release check, the current main-branch README matched the new pinned version byte-for-byte. Later legitimate edits can change those bytes, so use the revision you actually intend to deliver for new tests. This verifies a specific public artifact and link; it does not prove anyone else discovered or used it.
+
 ## 4. Measure discovery separately
 
 Track actual independent search impressions and clicks, attributable referrals, or voluntary reuse. When running nonbranded answer-engine tests, preserve exactly which question, date, model/provider and returned source were tested. A tool being mentioned without a usable source link is different from a citation that a visitor can follow.
