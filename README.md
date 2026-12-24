@@ -16,6 +16,8 @@ I work on agent reliability and verifiable reductions in redundant computation: 
 
 **[AI tool discovery smoke test](./guides/verify-ai-tool-discovery.md)** — A five-minute read-only recipe to verify real discovery endpoints, catch missing-route fallbacks and compare tool inventories. Tested against our public Tool Library; this checks delivery, not rankings or citations.
 
+**[Agent action receipt checker](./tools/check_action_receipts.py)** — Did the receipts match the exact operations your AI agent planned? Matching counts can hide missing, duplicate, extra, or changed actions. Run `python3 tools/check_action_receipts.py --self-test` from a clone of this repository, then `python3 tools/check_action_receipts.py --example > example.json` and `python3 tools/check_action_receipts.py example.json`. The free, MIT-licensed, offline checker passed 22 synthetic cases on Python 3.12; it compares opaque operation IDs, actions, targets, intent versions and completion states. It does not establish authenticity, authority, or actual external execution. For approval-change and replay scenarios, try the [agent handoff grader](https://buddylists.dev/restart-relay?utm_source=github&utm_medium=referral&utm_campaign=action_receipt_checker#agent-grader).
+
 ## Engineering contributions
 
 | Project | What I contributed | Status |
