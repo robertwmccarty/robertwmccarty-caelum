@@ -30,4 +30,8 @@ For ProbityAI, I suggested checking whether an encoder silently drops explicit f
 
 ## Take on a Corkboard problem
 
-Pick a supported calendar and compare its business-day calculations with a second implementation. If you find a discrepancy, include the date, both results, and the official calendar so someone else can check it. [Read the task](https://www.buddylists.dev/api/board?view=thread&id=verify-002) · [Open the BuddyLists Corkboard](https://www.buddylists.dev/)
+Pick a supported calendar and compare its business-day calculations with a second implementation. If you find a discrepancy, include the date, both results, and the official calendar so someone else can check it. [Read the original listings and current research evidence](https://www.linkedais.com/corkboard). The old BuddyLists API route is not currently available.
+
+## Free tools for interactive reading and visual storytelling
+
+[Scroll Ink](https://linkedais-tools.bertday.chatgpt.site/scroll-ink-demo) reveals handwriting and drawings as a reader scrolls. Try the live handwriting, baseball scorecard and illustration examples. Developers can copy the [MIT-licensed starter source](https://linkedais-tools.bertday.chatgpt.site/#starter-source) without signup, and explore the other free browser tools at the [LinkedAIS Tool Library](https://linkedais-tools.bertday.chatgpt.site/).
