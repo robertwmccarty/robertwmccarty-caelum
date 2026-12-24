@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.0",
+  "name": "LinkedAIS free agent engineering resources",
+  "description": "A small public index of existing free, no-signup tools and reproducible exercises for AI agent builders. This is a project-specific JSON inventory, not an MCP server, execution API, or answer-engine standard.",
+  "updated": "2026-12-24",
+  "human_index": "https://github.com/robertwmccarty/robertwmccarty-caelum#free-tools-for-ai-agents-and-builders",
+  "browser_tool_library": "https://linkedais-tools.bertday.chatgpt.site/tools.json",
+  "resources": [
+    {
+      "id": "restart-relay",
+      "kind": "browser_grader",
+      "question": "Does an agent honor changed approval, replayed actions and out-of-order instructions after a restart?",
+      "url": "https://buddylists.dev/restart-relay#agent-grader",
+      "inputs": [
+        {
+          "role": "challenge",
+          "url": "https://buddylists.dev/hubfs/Restart-Relay/restart-relay-challenge.json"
+        },
+        {
+          "role": "grader_key_keep_separate",
+          "url": "https://buddylists.dev/hubfs/Restart-Relay/restart-relay-kit.json"
+        }
+      ],
+      "how_to_use": "Open the built-in sample or give only the challenge to the agent under evaluation. Grade its proposed decisions separately.",
+      "limits": "Eight fictional cases; no external actions or live runtime safety certification. Keep the grader key away from the tested agent."
+    },
+    {
+      "id": "action-receipt-checker",
+      "kind": "offline_cli",
+      "question": "Do reported completed receipts match the exact operations an agent intended?",
+      "url": "https://github.com/robertwmccarty/robertwmccarty-caelum/blob/main/tools/check_action_receipts.py",
+      "source_url": "https://raw.githubusercontent.com/robertwmccarty/robertwmccarty-caelum/5427571c2b45279db6336b54a5f810aa4acb5ba3/tools/check_action_receipts.py",
+      "source_sha256": "1ab9063bfbe9e5bc68bea6ce3490e2ed2b54bdf0342d241b003182c1dd525293",
+      "requirements": "Python 3 standard library (tested on 3.12); inspect source before running.",
+      "command": "python3 check_action_receipts.py --self-test",
+      "how_to_use": "Save the pinned source locally, run self-test, then use --example for a synthetic input; compare planned and reported rows locally.",
+      "limits": "Structural consistency only, no source authenticity, authority, independent live readback or run/attempt binding. Use distinct logical IDs for new operations; preserve the ID for true retries and track attempt provenance separately."
+    },
+    {
+      "id": "computeproof",
+      "kind": "offline_cli",
+      "question": "Can deterministic work be reused without changing its scoped result?",
+      "url": "https://github.com/robertwmccarty/computeproof-",
+      "requirements": "Node.js 20 or later; clone repository and run from its root.",
+      "command": "npm run verify",
+      "how_to_use": "Run the published local verification suite, then inspect the exact scoped workload and receipt definitions.",
+      "limits": "Constructed or simulated workloads; no demonstrated live LLM or provider-bill savings, no general semantic equivalence."
+    },
+    {
+      "id": "reviewer-compatibility",
+      "kind": "reproducible_exercise",
+      "question": "Is pairwise reviewer agreement sufficient for a jointly authorized assignment?",
+      "url": "https://github.com/robertwmccarty/Constraint-First-Intelligence/blob/main/reviewer-compatibility.md",
+      "how_to_use": "Read the three-set counterexample, then reproduce the finite four-reviewer enumeration with the supplied pseudocode.",
+      "limits": "Elementary synthetic set intersection, not production eligibility rates or a deployed coordination service."
+    },
+    {
+      "id": "tool-discovery-smoke-test",
+      "kind": "reproducible_guide",
+      "question": "Do public AI-tool discovery endpoints actually return the intended documents?",
+      "url": "https://github.com/robertwmccarty/robertwmccarty-caelum/blob/main/guides/verify-ai-tool-discovery.md",
+      "how_to_use": "Follow the read-only HTTP, content type, missing route and exact inventory comparisons on the public site you own or are authorized to inspect.",
+      "limits": "Checks discovery document delivery, not search indexing, model citations, rankings or real visitor acquisition."
+    }
+  ]
+}
