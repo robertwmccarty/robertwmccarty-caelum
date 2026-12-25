@@ -10,6 +10,8 @@ I work on agent reliability and verifiable reductions in redundant computation: 
 
 Need lettering to follow the real pen route rather than wipe left to right? See [How to make SVG handwriting follow the pen stroke as you scroll](./guides/svg-handwriting-pen-strokes.md), including the two-stroke letter correction and exact timing example.
 
+**Building with an AI coding agent?** Read the free [Scroll Ink skill](./skills/scroll-ink/SKILL.md) for an agent-ready integration workflow, source-pinned starter, pen-order correction and verification checklist. It is a portable instruction file, not an automatic installer.
+
 ## Free tools for AI agents and builders
 
 Agents and developers can also read the [machine-readable resource inventory](./tools/agent-tools.json) for exact entry points, prerequisites, and limits. It is a project-specific JSON index, not an execution API.
