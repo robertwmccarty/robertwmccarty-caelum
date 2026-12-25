@@ -49,6 +49,27 @@ with these two consecutive lines:
 
 The original path coordinates and command order are unchanged; only the pen lift becomes a separate element. A source-level check against [the original sample](../scroll-ink/index.html) confirms 15 marked paths become 16, with exactly one move-to command in each marked path, and joining the two new path-data strings restores the original exactly. This is a copy/paste correction for your local copy, not a change to the mirrored starter or a browser-rendering claim. Keep your original file as rollback.
 
+## How do I slow down a scroll-driven handwriting or drawing effect?
+
+Give the sticky scene more scroll distance; do not add a timer or delay the page's scroll events. In the existing [Scroll Ink stylesheet](../scroll-ink/scroll-ink.css), change the enhanced scene's minimum height from `150svh` to, for example, `220svh`:
+
+```css
+[data-scroll-ink].ink-ready { min-block-size: 220svh; }
+```
+
+Keep this declaration in its original position, before the stylesheet's reduced-motion override. Keep the figure's sticky positioning and the ordinary text transcript. This is a local adaptation of the starter, not a change to the public demo.
+
+The [progress function](../scroll-ink/scroll-ink.js) maps the scene's top coordinate to a fraction between zero and one. In the common horizontal writing mode, `svh` is based on the small viewport height ([CSS Values and Units Level 4](https://www.w3.org/TR/css-values-4/#viewport-relative-lengths)). The effective scroll distance from zero to full ink in the starter is the scene height minus the sticky panel height plus 12% of the JavaScript viewport height.
+
+For a concrete calculation, assume an 800 CSS-pixel viewport, a measured 528px panel, and a scene that is exactly its minimum height:
+
+| Scene height | Zero-to-full ink travel | Ink revealed after 384px of travel |
+|---|---:|---:|
+| 150svh (1,200px) | 768px | 50% |
+| 220svh (1,760px) | 1,328px | 28.9% |
+
+The longer scene takes about 1.73 times as much scroll distance to complete. These numbers are a **function-level test**, not measured browser timings: the existing exported `progressAt()` returned 0, 0.5, 1, 1, 0.25, and 0 at start, midpoint, end, beyond end, quarter-point rewind, and full rewind for both heights. On a phone, browser chrome, font sizing, content height and layout can change the actual distance. Verify the beginning, end, backward scroll and skip link on the intended device. Do not lengthen the scene so much that readers feel trapped.
+
 ## Check the result before publishing
 
 - At the start, the ink is hidden; at the end, every path is complete.
