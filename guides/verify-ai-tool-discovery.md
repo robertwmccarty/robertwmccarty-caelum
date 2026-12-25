@@ -99,7 +99,7 @@ At the release check, the current main-branch README matched the new pinned vers
 
 ### Worked example: separate participant inputs from grader materials
 
-A tool inventory can be reachable and correct yet still be unsafe to forward wholesale. The [Restart Relay resource](../tools/agent-tools.json) lists a participant challenge and a separate grader key in the same array. Handing both entries to the tested agent would contaminate the evaluation. This is a consumer risk, not an observed leak.
+A tool inventory can be reachable and correct yet still be unsafe to forward wholesale. The [earlier pinned Restart Relay inventory](https://github.com/robertwmccarty/robertwmccarty-caelum/blob/8bbf7cd72f22c22884b67befc77e266f8593ccb4/tools/agent-tools.json) listed a participant challenge and a separate grader key in the same array. Handing both entries to the tested agent would contaminate the evaluation. This is a consumer risk, not an observed leak.
 
 The following read-only discovery step selects the one approved challenge URL from an immutable version of our inventory. It downloads the public fictional fixture, not the grader. Run it in Python 3 in a trusted **discovery** context; pass only the resulting challenge document to the participant, and use a separate grading context. Never give the participant the inventory, scorer, or answer key. A genuine blind comparison additionally needs unseen cases and an evaluator that has not seen the answer.
 
