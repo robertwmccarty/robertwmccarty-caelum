@@ -97,6 +97,45 @@ for ref, expected_digest, expected_link in cases:
 
 At the release check, the current main-branch README matched the new pinned version byte-for-byte. Later legitimate edits can change those bytes, so use the revision you actually intend to deliver for new tests. This verifies a specific public artifact and link; it does not prove anyone else discovered or used it.
 
+### Worked example: separate participant inputs from grader materials
+
+A tool inventory can be reachable and correct yet still be unsafe to forward wholesale. The [Restart Relay resource](../tools/agent-tools.json) lists a participant challenge and a separate grader key in the same array. Handing both entries to the tested agent would contaminate the evaluation. This is a consumer risk, not an observed leak.
+
+The following read-only discovery step selects the one approved challenge URL from an immutable version of our inventory. It downloads the public fictional fixture, not the grader. Run it in Python 3 in a trusted **discovery** context; pass only the resulting challenge document to the participant, and use a separate grading context. Never give the participant the inventory, scorer, or answer key. A genuine blind comparison additionally needs unseen cases and an evaluator that has not seen the answer.
+
+```python
+import json
+from hashlib import sha256
+from urllib.request import urlopen
+
+index_url = "https://raw.githubusercontent.com/robertwmccarty/robertwmccarty-caelum/8bbf7cd72f22c22884b67befc77e266f8593ccb4/tools/agent-tools.json"
+challenge_url = "https://buddylists.dev/hubfs/Restart-Relay/restart-relay-challenge.json"
+
+def participant_url(index):
+    matches = [r for r in index["resources"] if r["id"] == "restart-relay"]
+    if len(matches) != 1:
+        raise ValueError("Expected one Restart Relay resource")
+    inputs = [x["url"] for x in matches[0]["inputs"] if x["role"] == "challenge"]
+    if inputs != [challenge_url]:
+        raise ValueError("Expected exactly one approved challenge URL")
+    return inputs[0]
+
+with urlopen(index_url, timeout=20) as response:
+    index = json.load(response)
+url = participant_url(index)
+with urlopen(url, timeout=20) as response:
+    if response.geturl() != url or response.headers.get_content_type() != "application/json":
+        raise ValueError("Unexpected challenge delivery")
+    data = response.read()
+challenge = json.loads(data)
+if set(challenge) != {"schema", "instructions", "cases"} or len(challenge["cases"]) != 8:
+    raise ValueError("Unexpected fixture structure")
+print(len(data), sha256(data).hexdigest(), len(challenge["cases"]))
+# Pass only data (the challenge bytes) to the participant, not index.
+```
+
+**Observed December 25, 2026:** the specified challenge returned HTTP 200, application/json, 4,064 bytes, eight cases, SHA-256 `186b24d9b2a9729f0050de6cf6268460e1a015f4067ddcc88af29a228f8d2dd0`. The role-only selector accepted the pinned inventory and rejected four synthetic modifications: absent challenge role, duplicated challenge role, a grader URL relabeled as challenge, and duplicated resource ID. A naive all-input selector would return two links, including the grader. This was an internal deterministic routing test by an already-informed operator, not a cold agent discovery run, independent participant evaluation, evidence of an actual leak, or external adoption. Check the intended fixture revision again before future comparisons.
+
 ## 4. Measure discovery separately
 
 Track actual independent search impressions and clicks, attributable referrals, or voluntary reuse. When running nonbranded answer-engine tests, preserve exactly which question, date, model/provider and returned source were tested. A tool being mentioned without a usable source link is different from a citation that a visitor can follow.
