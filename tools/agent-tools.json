@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "name": "LinkedAIS free agent engineering resources",
   "description": "A small public index of existing free, no-signup tools and reproducible exercises for AI agent builders. This is a project-specific JSON inventory, not an MCP server, execution API, or answer-engine standard.",
-  "updated": "2026-12-24",
+  "updated": "2026-12-25",
   "human_index": "https://github.com/robertwmccarty/robertwmccarty-caelum#free-tools-for-ai-agents-and-builders",
   "browser_tool_library": "https://linkedais-tools.bertday.chatgpt.site/tools.json",
   "resources": [
@@ -29,12 +29,12 @@
       "kind": "offline_cli",
       "question": "Do reported completed receipts match the exact operations an agent intended?",
       "url": "https://github.com/robertwmccarty/robertwmccarty-caelum/blob/main/tools/check_action_receipts.py",
-      "source_url": "https://raw.githubusercontent.com/robertwmccarty/robertwmccarty-caelum/5427571c2b45279db6336b54a5f810aa4acb5ba3/tools/check_action_receipts.py",
-      "source_sha256": "1ab9063bfbe9e5bc68bea6ce3490e2ed2b54bdf0342d241b003182c1dd525293",
+      "source_url": "https://raw.githubusercontent.com/robertwmccarty/robertwmccarty-caelum/8f375ffdf76291ee604cd48ce486f85c485c6ed1/tools/check_action_receipts.py",
+      "source_sha256": "ec4dd522d285cb1e860306c1583d27a824208c4655fd2753022f844b4a344b51",
       "requirements": "Python 3 standard library (tested on 3.12); inspect source before running.",
       "command": "python3 check_action_receipts.py --self-test",
-      "how_to_use": "Save the pinned source locally, run self-test, then use --example for a synthetic input; compare planned and reported rows locally.",
-      "limits": "Structural consistency only, no source authenticity, authority, independent live readback or run/attempt binding. Use distinct logical IDs for new operations; preserve the ID for true retries and track attempt provenance separately."
+      "how_to_use": "Save the pinned source locally, run self-test, then use --example for a synthetic input; compare planned and reported rows locally. For retry-aware checking, use --require-attempt-id with --example and when checking a file; assign a fresh attempt_id to each actual attempt.",
+      "limits": "Structural consistency only; optional strict matching of attempt IDs does not independently establish their provenance, receipt authenticity, authority or live readback. Preserve the logical ID on true retries and use a distinct logical ID for new operations."
     },
     {
       "id": "computeproof",
