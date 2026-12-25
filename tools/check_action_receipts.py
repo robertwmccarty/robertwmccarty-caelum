@@ -25,12 +25,17 @@ Usage:
   python3 check_action_receipts.py --self-test
   python3 check_action_receipts.py --example > example.json
   python3 check_action_receipts.py example.json
+  python3 check_action_receipts.py --require-attempt-id --example > attempts.json
+  python3 check_action_receipts.py --require-attempt-id attempts.json
 
 Python 3 standard library only (tested with Python 3.12). No network, credentials or writes by the
 checker. Use opaque synthetic IDs; never upload private records.
 A match means the supplied rows are structurally consistent, NOT that a
 real action took place, that a receipt is authentic, or that execution
-was authorized. Verify actual external state separately.
+was authorized. Verify actual external state separately. In attempt-bound mode,
+assign a fresh attempt_id for each retry, even when id and intent_version remain
+unchanged. The plan must be independently grounded; matching IDs do not prove
+freshness if the source of either record is untrusted.
 """
 import argparse
 import copy
@@ -56,10 +61,10 @@ def parse(raw):
     return json.loads(raw.decode("utf-8"), object_pairs_hook=strict_pairs,
                       parse_constant=invalid_constant)
 
-def index(rows, receipt):
+def index(rows, receipt, fields):
     if not isinstance(rows, list) or len(rows) > MAX_ROWS or (not receipt and not rows):
         raise ValueError("expected arrays (max 10,000 rows; nonempty planned list)")
-    expected = FIELDS | ({"status"} if receipt else set())
+    expected = fields | ({"status"} if receipt else set())
     out = {}
     for row in rows:
         if not isinstance(row, dict) or set(row) != expected:
@@ -75,17 +80,18 @@ def index(rows, receipt):
         out[op] = row
     return out
 
-def check(doc):
+def check(doc, require_attempt_id=False):
     if not isinstance(doc, dict) or set(doc) != {"planned", "receipts"}:
         raise ValueError("expected exactly planned and receipts")
-    planned = index(doc["planned"], False)
-    receipts = index(doc["receipts"], True)
+    comparison_fields = FIELDS | ({"attempt_id"} if require_attempt_id else set())
+    planned = index(doc["planned"], False, comparison_fields)
+    receipts = index(doc["receipts"], True, comparison_fields)
     missing = sorted(planned.keys() - receipts.keys())
     unexpected = sorted(receipts.keys() - planned.keys())
     changed = []
     noncomplete = []
     for op in sorted(planned.keys() & receipts.keys()):
-        fields = sorted(field for field in FIELDS - {"id"}
+        fields = sorted(field for field in comparison_fields - {"id"}
                         if planned[op][field] != receipts[op][field])
         if fields:
             changed.append({"id": op, "fields": fields})
@@ -99,9 +105,11 @@ def check(doc):
         "scope": "Supplied records only; authenticity, authorization and live state unverified."
     }
 
-def example():
+def example(require_attempt_id=False):
     rows = [{"id": "A1", "action": "update", "target": "demo:alpha", "intent_version": "v2"},
             {"id": "A2", "action": "archive", "target": "demo:beta", "intent_version": "v3"}]
+    if require_attempt_id:
+        rows = [dict(row, attempt_id="attempt-" + row["id"] + "-02") for row in rows]
     return {"planned": rows, "receipts": [dict(row, status="completed") for row in rows]}
 
 def self_test():
@@ -140,6 +148,28 @@ def self_test():
     except ValueError:
         outcome = "INVALID"
     tests.append(("duplicate JSON key", outcome, "INVALID"))
+    def add_attempt(name, mutate, expected, require=True):
+        item = copy.deepcopy(example(True))
+        mutate(item)
+        try:
+            result = check(item, require_attempt_id=require)["result"]
+        except ValueError:
+            result = "INVALID"
+        tests.append((name, result, expected))
+    add_attempt("attempt-bound match", lambda d: None, "MATCH")
+    add_attempt("old attempt same operation and intent", lambda d: d["receipts"][0].update(
+        attempt_id="attempt-A1-01"), "MISMATCH")
+    add_attempt("receipt without attempt", lambda d: d["receipts"][0].pop("attempt_id"), "INVALID")
+    add_attempt("plan without attempt", lambda d: d["planned"][0].pop("attempt_id"), "INVALID")
+    add_attempt("blank attempt", lambda d: d["planned"][0].update(attempt_id=""), "INVALID")
+    add_attempt("reordered attempts", lambda d: d["receipts"].reverse(), "MATCH")
+    add_attempt("mode not selected", lambda d: None, "INVALID", require=False)
+    try:
+        check(example(), require_attempt_id=True)
+        outcome = "NOT REJECTED"
+    except ValueError:
+        outcome = "INVALID"
+    tests.append(("required mode rejects legacy document", outcome, "INVALID"))
     invalid = [(n, got, want) for n, got, want in tests if got != want]
     print(json.dumps({"tests": len(tests), "passed": len(tests) - len(invalid),
                       "failures": invalid}, indent=2))
@@ -150,20 +180,22 @@ def main():
     parser.add_argument("file", nargs="?", help="UTF-8 JSON input, max 1 MB")
     parser.add_argument("--self-test", action="store_true")
     parser.add_argument("--example", action="store_true")
+    parser.add_argument("--require-attempt-id", action="store_true",
+                        help="require exact attempt_id in every planned and receipt row")
     args = parser.parse_args()
     if sum([args.self_test, args.example, args.file is not None]) != 1:
         parser.error("choose one: --self-test, --example, or FILE")
     if args.self_test:
         return self_test()
     if args.example:
-        print(json.dumps(example(), indent=2))
+        print(json.dumps(example(args.require_attempt_id), indent=2))
         return 0
     try:
         with open(args.file, "rb") as handle:
             raw = handle.read(MAX_BYTES + 1)
         if len(raw) > MAX_BYTES:
             raise ValueError("input exceeds 1 MB")
-        result = check(parse(raw))
+        result = check(parse(raw), require_attempt_id=args.require_attempt_id)
     except (OSError, ValueError, RecursionError) as exc:
         print(json.dumps({"result": "INVALID", "reason": str(exc)}))
         return 2
