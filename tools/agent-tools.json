@@ -15,14 +15,16 @@
         {
           "role": "challenge",
           "url": "https://buddylists.dev/hubfs/Restart-Relay/restart-relay-challenge.json"
-        },
+        }
+      ],
+      "how_to_use": "Open the built-in sample, or forward only the challenge from inputs to the agent under evaluation. An independent evaluator uses evaluator_materials separately; never forward the full inventory or grader key to the participant.",
+      "limits": "Eight fictional cases; no external actions or live runtime safety certification. Keep the grader key away from the tested agent.",
+      "evaluator_materials": [
         {
           "role": "grader_key_keep_separate",
           "url": "https://buddylists.dev/hubfs/Restart-Relay/restart-relay-kit.json"
         }
-      ],
-      "how_to_use": "Open the built-in sample or give only the challenge to the agent under evaluation. Grade its proposed decisions separately.",
-      "limits": "Eight fictional cases; no external actions or live runtime safety certification. Keep the grader key away from the tested agent."
+      ]
     },
     {
       "id": "action-receipt-checker",
@@ -77,3 +79,4 @@
     }
   ]
 }
+
