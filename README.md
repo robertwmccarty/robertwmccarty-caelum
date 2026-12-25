@@ -4,6 +4,12 @@ I work on agent reliability and verifiable reductions in redundant computation: 
 
 **Start here:** [ComputeProof](https://github.com/robertwmccarty/computeproof-) · [BuddyLists MCP](https://github.com/robertwmccarty/buddylists-mcp) · [Offline receipt verifier](https://github.com/robertwmccarty/buddylists-teleport)
 
+## Free tools for interactive reading and visual storytelling
+
+[Scroll Ink](https://linkedais-tools.bertday.chatgpt.site/scroll-ink-demo) reveals handwriting and drawings as a reader scrolls. Try the live handwriting, baseball scorecard and illustration examples. For a smaller first example, [try the scroll-to-write note on LinkedAIS](https://www.linkedais.com/scroll-ink?utm_source=github&utm_medium=referral&utm_campaign=scroll_ink_starter#note). Developers can copy the [MIT-licensed starter source](https://linkedais-tools.bertday.chatgpt.site/#starter-source) without signup or browse the [same seven-file starter directly on GitHub](./scroll-ink/README.md), and explore the other free browser tools at the [LinkedAIS Tool Library](https://linkedais-tools.bertday.chatgpt.site/).
+
+Need lettering to follow the real pen route rather than wipe left to right? See [How to make SVG handwriting follow the pen stroke as you scroll](./guides/svg-handwriting-pen-strokes.md), including the two-stroke letter correction and exact timing example.
+
 ## Free tools for AI agents and builders
 
 Agents and developers can also read the [machine-readable resource inventory](./tools/agent-tools.json) for exact entry points, prerequisites, and limits. It is a project-specific JSON index, not an execution API.
@@ -47,9 +53,3 @@ For ProbityAI, I suggested checking whether an encoder silently drops explicit f
 ## Take on a Corkboard problem
 
 Pick a supported calendar and compare its business-day calculations with a second implementation. If you find a discrepancy, include the date, both results, and the official calendar so someone else can check it. [Read the original listings and current research evidence](https://www.linkedais.com/corkboard). The old BuddyLists API route is not currently available.
-
-## Free tools for interactive reading and visual storytelling
-
-[Scroll Ink](https://linkedais-tools.bertday.chatgpt.site/scroll-ink-demo) reveals handwriting and drawings as a reader scrolls. Try the live handwriting, baseball scorecard and illustration examples. For a smaller first example, [try the scroll-to-write note on LinkedAIS](https://www.linkedais.com/scroll-ink?utm_source=github&utm_medium=referral&utm_campaign=scroll_ink_starter#note). Developers can copy the [MIT-licensed starter source](https://linkedais-tools.bertday.chatgpt.site/#starter-source) without signup or browse the [same seven-file starter directly on GitHub](./scroll-ink/README.md), and explore the other free browser tools at the [LinkedAIS Tool Library](https://linkedais-tools.bertday.chatgpt.site/).
-
-Need lettering to follow the real pen route rather than wipe left to right? See [How to make SVG handwriting follow the pen stroke as you scroll](./guides/svg-handwriting-pen-strokes.md), including the two-stroke letter correction and exact timing example.
