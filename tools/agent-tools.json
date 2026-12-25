@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "name": "LinkedAIS free agent engineering resources",
-  "description": "A small public index of existing free, no-signup tools and reproducible exercises for AI agent builders. This is a project-specific JSON inventory, not an MCP server, execution API, or answer-engine standard.",
+  "description": "A small public index of existing free, no-signup tools, portable skills and reproducible exercises for AI agent builders and interactive web creators. This is a project-specific JSON inventory, not an MCP server, execution API, or answer-engine standard.",
   "updated": "2026-12-25",
   "human_index": "https://github.com/robertwmccarty/robertwmccarty-caelum#free-tools-for-ai-agents-and-builders",
   "browser_tool_library": "https://linkedais-tools.bertday.chatgpt.site/tools.json",
@@ -61,6 +61,19 @@
       "url": "https://github.com/robertwmccarty/robertwmccarty-caelum/blob/main/guides/verify-ai-tool-discovery.md",
       "how_to_use": "Follow the read-only HTTP, content type, missing route and exact inventory comparisons on the public site you own or are authorized to inspect.",
       "limits": "Checks discovery document delivery, not search indexing, model citations, rankings or real visitor acquisition."
+    },
+    {
+      "id": "scroll-ink",
+      "kind": "portable_skill",
+      "question": "How can an AI coding agent build scroll-driven SVG handwriting or line drawings that follow pen order and rewind with scrolling?",
+      "url": "https://github.com/robertwmccarty/robertwmccarty-caelum/blob/main/skills/scroll-ink/SKILL.md",
+      "source_url": "https://raw.githubusercontent.com/robertwmccarty/robertwmccarty-caelum/a52384b50554686e9fdd6f767b7e2d5ec05eb84f/skills/scroll-ink/SKILL.md",
+      "source_sha256": "bcf5918c6552369910292310867e644404a9b4c3cfd0d79420c24239dc341b07",
+      "demo_url": "https://linkedais-tools.bertday.chatgpt.site/scroll-ink-demo",
+      "starter_url": "https://github.com/robertwmccarty/robertwmccarty-caelum/tree/878bd6929dc17fb653b3567cd379992d26888176/scroll-ink",
+      "requirements": "Plain HTML, CSS, JavaScript and authorized centerline SVG paths; no account, backend, API key or package installation for the example.",
+      "how_to_use": "Read the skill, inspect the pinned starter, split separate pen movements, test progress and rewind on the actual target, and keep a completed static fallback. The skill is optional instructions, not an installer.",
+      "limits": "The starter passed 17 geometry and mocked-lifecycle tests. No claimed universal handwriting fidelity, verified actual mobile accessibility, agent installation or outside adoption."
     }
   ]
 }
