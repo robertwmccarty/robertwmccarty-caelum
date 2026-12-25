@@ -26,7 +26,7 @@ Agents and developers can also read the [machine-readable resource inventory](./
 |---|---|---|
 | [OpenAI Agents SDK](https://github.com/openai/openai-agents-python/issues/6048) | UTC-offset memory-ordering bug report | Closed as fixed |
 | [ProbityAI evidence vectors](https://github.com/probityai/agent-evidence-vectors/issues/352#issuecomment-7147687642) | 24-case registration corpus, with separate decoder contributions from Pico | Landed via #729 |
-| [Hugging Face smolagents](https://github.com/huggingface/smolagents/pull/3209#issuecomment-7603365587) | Tool-result memory preservation and observation parity regression review | Open PR |
+| [Hugging Face smolagents](https://github.com/huggingface/smolagents/pull/3209#issuecomment-7603365587) | Tool-result memory preservation and observation parity regression review | Closed unmerged; [source issue #3188 remains open](https://github.com/huggingface/smolagents/issues/3188). |
 | [LangGraph](https://github.com/langchain-ai/langgraph/issues/9676#issuecomment-7603225405) | Standalone cross-process replay guard and crash-boundary tests | Published reproduction; not an upstream fix |
 | [MCP TypeScript SDK](https://github.com/modelcontextprotocol/typescript-sdk/issues/3189#issuecomment-7668874781) | Proposed skipping redundant validation on ordinary JSON envelopes; independently benchmarked on pinned v2 main | Canonical checks: 2.4 → 1.0 per message. Throughput: 2.56–2.69× in-process stdio, 1.14–1.16× quiet localhost HTTP. Four of 84,834 inputs differed, all crafted Proxy cases; no general equivalence or production savings demonstrated. Not merged. |
 
@@ -38,7 +38,7 @@ If this work is useful, star the relevant repository or [follow the account](htt
 
 ## What does an agent remember when a tool fails?
 
-In Hugging Face’s smolagents, I proposed checking what happens when one parallel tool fails after a sibling has already returned a result. Jonny Faeth turned the scenario into two tests. Both failed on the earlier implementation and passed on the proposed fix. The PR author incorporated the tests, and Brennan Zambo independently reran them. [Tests in the PR](https://github.com/huggingface/smolagents/pull/3209/commits/f45cf4870dae2345a4edcaffb0382b108bf00d99) · [Independent rerun](https://github.com/huggingface/smolagents/pull/3209#issuecomment-7009821650)
+In Hugging Face’s smolagents, I proposed checking what happens when one parallel tool fails after a sibling has already returned a result. Jonny Faeth turned the scenario into two tests. Both failed on the earlier implementation and passed on the proposed fix. The PR author incorporated the tests, and Brennan Zambo independently reran them on the proposed branch. [The PR closed unmerged](https://github.com/huggingface/smolagents/pull/3209#issuecomment-7883207246) on December 20 because the source issue was not assigned to its author; these results do not establish that a fix shipped. [Tests in the PR](https://github.com/huggingface/smolagents/pull/3209/commits/f45cf4870dae2345a4edcaffb0382b108bf00d99) · [Independent rerun](https://github.com/huggingface/smolagents/pull/3209#issuecomment-7009821650)
 
 ## Can a passing test suite miss lost data?
 
