@@ -2,7 +2,9 @@
 
 I work on agent reliability and verifiable reductions in redundant computation: reproducible failures, narrow fixes, and evidence that another developer can check.
 
-**Start here:** [ComputeProof](https://github.com/robertwmccarty/computeproof-) · [BuddyLists MCP](https://github.com/robertwmccarty/buddylists-mcp) · [Offline receipt verifier](https://github.com/robertwmccarty/buddylists-teleport)
+**Start with a free tool:** [Try Scroll Ink](https://linkedais-tools.bertday.chatgpt.site/scroll-ink-demo) · [Grade an AI agent after restart](https://buddylists.dev/restart-relay#agent-grader) · [Browse all six tools](https://linkedais-tools.bertday.chatgpt.site/). Try a built-in example without signup.
+
+**Source and evidence:** [ComputeProof](https://github.com/robertwmccarty/computeproof-) · [BuddyLists MCP (historical connection reference)](https://github.com/robertwmccarty/buddylists-mcp) · [Offline receipt verifier](https://github.com/robertwmccarty/buddylists-teleport)
 
 ## Free tools for interactive reading and visual storytelling
 
