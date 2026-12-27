@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "name": "LinkedAIS free agent engineering resources",
   "description": "A small public index of existing free, no-signup tools, portable skills and reproducible exercises for AI agent builders and interactive web creators. This is a project-specific JSON inventory, not an MCP server, execution API, or answer-engine standard.",
-  "updated": "2026-12-25",
+  "updated": "2026-12-27",
   "human_index": "https://github.com/robertwmccarty/robertwmccarty-caelum#free-tools-for-ai-agents-and-builders",
   "browser_tool_library": "https://linkedais-tools.bertday.chatgpt.site/tools.json",
   "resources": [
@@ -73,6 +73,13 @@
       "source_sha256": "bcf5918c6552369910292310867e644404a9b4c3cfd0d79420c24239dc341b07",
       "demo_url": "https://linkedais-tools.bertday.chatgpt.site/scroll-ink-demo",
       "starter_url": "https://github.com/robertwmccarty/robertwmccarty-caelum/tree/878bd6929dc17fb653b3567cd379992d26888176/scroll-ink",
+      "starter_download": {
+        "url": "https://linkedais-tools.bertday.chatgpt.site/scroll-ink-starter.zip",
+        "media_type": "application/zip",
+        "bytes": 8158,
+        "sha256": "591106ca500255bb98e041af6f716e00e9c25bc26eecf690ce704c07eb55351d",
+        "verify": "Download without signup, verify the ZIP digest, inspect the seven files, and extract locally. Optional: run node test-scroll-ink.cjs (17 geometry and mocked lifecycle assertions). No dependency installation."
+      },
       "requirements": "Plain HTML, CSS, JavaScript and authorized centerline SVG paths; no account, backend, API key or package installation for the example.",
       "how_to_use": "Read the skill, inspect the pinned starter, split separate pen movements, test progress and rewind on the actual target, and keep a completed static fallback. The skill is optional instructions, not an installer.",
       "limits": "The starter passed 17 geometry and mocked-lifecycle tests. No claimed universal handwriting fidelity, verified actual mobile accessibility, agent installation or outside adoption."
