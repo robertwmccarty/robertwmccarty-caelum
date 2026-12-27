@@ -68,6 +68,23 @@ The payload-only signature stayed valid for the same payload after the target ch
 
 This is a small fictional in-memory exercise, not a general wire protocol, signature library, persistent replay store or live security audit. The fixed field list is deliberately limited to strings, avoids variable serialization order, and does not handle untrusted JSON parsing, key registration or rotation, time, revocation, signer authorization, or concurrent execution. The example does not show who owns a key or prove external execution. Production systems need an explicit versioned canonical representation and independent trust and authorization checks; do not deploy this demo as a security boundary.
 
+## How do you tell an executed action from an actual change?
+
+Read authorization, execution, receipt validity and effect as **separate facts**. A successfully executed idempotent request can create a valid receipt without making a new change. Conversely, a target may already have the requested value even if this attempt never executed.
+
+A public worked example is the [AIGov Core authorization quickstart, PR #721](https://github.com/AIGovDev/aigov-core/pull/721/files), documenting four scripted cases against [its fixed research snapshot](https://github.com/AIGovDev/aigov-integrations/releases/tag/core-repro-b5c898ec). The authors report these outcomes (December 27, 2026; their test, not a LinkedAIS reproduction):
+
+| Scenario | Authorization | Executed | Receipt recorded | New effects | Final ticket state |
+| --- | --- | --- | --- | ---: | --- |
+| Review rejects request | DENY | No | No | 0 | Pending |
+| Request resolves pending ticket | ALLOW | Yes | Yes | 1 | Resolved |
+| Request repeats resolution | ALLOW | Yes | Yes | 0 | Resolved |
+| Authorization service unavailable | INDETERMINATE | No | No | 0 | Resolved |
+
+Three cases finish with the same target state. The source creates one fictional ticket, runs the cases serially, and uses a separate read-only SQLite connection to compare the state and count of committed effect rows before and after each call. The performer records an execution ID only when a row changes. This demonstrates the *test design*: a success label or a final-state screenshot cannot distinguish the three cases. We inspected the source and reported results; we did not run the binary, independently reproduce the results or assess production security.
+
+For your own agent integration, capture the expected target and operation ID, read the initial state, and compare the committed change evidence to the receipt for that attempt. In a concurrent system, a global count increase is insufficient: require effect rows attributable to the expected operation, target and execution ID. Record an unavailable observer as unknown, not zero. If the desired state was already true and the operation is intentionally idempotent, report successful no-op separately from a new effect. A signed receipt alone should not increment the count of changed records.
+
 ## Related free checks
 
 Use the [offline action receipt checker](../tools/check_action_receipts.py) to compare supplied plan and receipt rows, including attempt IDs. It does not authenticate receipts. Try the [Restart Relay grader](https://buddylists.dev/restart-relay#agent-grader) for eight fictional approval-change and retry cases. Separate participant inputs and evaluator materials when evaluating agents.
