@@ -30,6 +30,8 @@ Agents and developers can also read the [machine-readable resource inventory](./
 
 **[Agent action receipt checker](./tools/check_action_receipts.py)** — Did the receipts match the exact operations your AI agent planned? Matching counts can hide missing, duplicate, extra, or changed actions. Run `python3 tools/check_action_receipts.py --self-test` from a clone of this repository, then `python3 tools/check_action_receipts.py --example > example.json` and `python3 tools/check_action_receipts.py example.json`. The free, MIT-licensed, offline checker passed 30 synthetic cases on Python 3.12; it compares opaque operation IDs, actions, targets, intent versions and completion states. For retry-aware checks, generate `python3 tools/check_action_receipts.py --require-attempt-id --example > attempts.json` and run `python3 tools/check_action_receipts.py --require-attempt-id attempts.json`. The opt-in mode rejects stale or missing attempt IDs; the default legacy comparison is unchanged. It does not establish receipt authenticity, authority, attempt provenance or actual external execution. For approval-change and replay scenarios, try the [agent handoff grader](https://buddylists.dev/restart-relay?utm_source=github&utm_medium=referral&utm_campaign=action_receipt_checker#agent-grader).
 
+**[Verify a signed agent action receipt](./guides/verify-signed-agent-receipts.md)** — Run a dependency-free Ed25519 demonstration of why a signature over a payload does not bind the operation, target, attempt or completion status. Eleven local assertions cover context binding and fail-closed checks. This is a fictional exercise, not a production verifier or proof of external execution.
+
 ## Engineering contributions
 
 | Project | What I contributed | Status |
