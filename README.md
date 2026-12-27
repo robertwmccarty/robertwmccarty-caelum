@@ -16,7 +16,7 @@ Need lettering to follow the real pen route rather than wipe left to right? See 
 
 ## Free tools for AI agents and builders
 
-Agents and developers can also read the [machine-readable resource inventory](./tools/agent-tools.json) for exact entry points, prerequisites, and limits. It is a project-specific JSON index, not an execution API.
+Agents and developers can also read the [machine-readable resource inventory (direct JSON)](https://raw.githubusercontent.com/robertwmccarty/robertwmccarty-caelum/main/tools/agent-tools.json) for exact entry points, prerequisites, and limits, or [browse the file on GitHub](./tools/agent-tools.json). It is a project-specific JSON index, not an execution API. For agent evaluations, forward only the challenge URL; keep evaluator materials and this full inventory separate from the participant.
 
 **[AI agent handoff grader](https://buddylists.dev/restart-relay?utm_source=github&utm_medium=referral&utm_campaign=free_agent_tools#agent-grader)** — Can your agent resume work after an approval changes, a completed action is replayed, or instructions arrive out of order? Try the built-in sample in your browser, or give an agent the [eight-case challenge JSON](https://buddylists.dev/hubfs/Restart-Relay/restart-relay-challenge.json) and grade its proposed decisions. No signup, no real external actions and no answer uploads. Keep the [offline scorer and answer key](https://buddylists.dev/hubfs/Restart-Relay/restart-relay-kit.json) away from the agent being evaluated.
 
