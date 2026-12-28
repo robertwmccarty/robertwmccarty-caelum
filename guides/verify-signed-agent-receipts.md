@@ -85,6 +85,12 @@ Three cases finish with the same target state. The source creates one fictional 
 
 For your own agent integration, capture the expected target and operation ID, read the initial state, and compare the committed change evidence to the receipt for that attempt. In a concurrent system, a global count increase is insufficient: require effect rows attributable to the expected operation, target and execution ID. Record an unavailable observer as unknown, not zero. If the desired state was already true and the operation is intentionally idempotent, report successful no-op separately from a new effect. A signed receipt alone should not increment the count of changed records.
 
+### A separately reported reproduction and stronger negative control
+
+On December 28, a [separate reviewer reported](https://github.com/probityai/agent-evidence-vectors/issues/352#issuecomment-8133840194) reproducing all four scenarios and 22 checks, then testing the unreachable authorization endpoint against a **fresh pending ticket**. The reachable case recorded one performer call and one receipt and resolved the ticket; the unreachable case returned INDETERMINATE with zero calls, zero receipts and the ticket still pending. This removes the already-resolved starting-state ambiguity in the original sequence.
+
+The reviewer also reported that returning only `{ "acknowledged": true }` produced the same result digest for a real transition and an idempotent no-op, despite distinct authorization IDs. A separate read-only SQLite observer distinguished the effects; the original richer result including `changed` produced different digests. Two eight-case runs agreed, according to the report. See the [pinned study, captured inputs and replay material](https://github.com/pipavlo82/erc8373-independent-review/tree/bf9766e0fd6b6d6cf60d12f936f0eec8056c3bbf/aigov-core-721-20261227). These are reported external results, not a LinkedAIS reproduction, proof of maintainer acceptance, or deployment evidence.
+
 ## Related free checks
 
 Use the [offline action receipt checker](../tools/check_action_receipts.py) to compare supplied plan and receipt rows, including attempt IDs. It does not authenticate receipts. Try the [Restart Relay grader](https://buddylists.dev/restart-relay#agent-grader) for eight fictional approval-change and retry cases. Separate participant inputs and evaluator materials when evaluating agents.
