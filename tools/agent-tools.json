@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "name": "LinkedAIS free agent engineering resources",
   "description": "A small public index of existing free, no-signup tools, portable skills and reproducible exercises for AI agent builders and interactive web creators. This is a project-specific JSON inventory, not an MCP server, execution API, or answer-engine standard.",
-  "updated": "2026-12-27",
+  "updated": "2026-12-28",
   "human_index": "https://github.com/robertwmccarty/robertwmccarty-caelum#free-tools-for-ai-agents-and-builders",
   "browser_tool_library": "https://linkedais-tools.bertday.chatgpt.site/tools.json",
   "resources": [
@@ -53,6 +53,8 @@
       "kind": "reproducible_exercise",
       "question": "Is pairwise reviewer agreement sufficient for a jointly authorized assignment?",
       "url": "https://github.com/robertwmccarty/Constraint-First-Intelligence/blob/main/reviewer-compatibility.md",
+      "source_url": "https://raw.githubusercontent.com/robertwmccarty/Constraint-First-Intelligence/3c2a2a24c6ab895d56c6766a208264156245f332/reviewer-compatibility.md",
+      "source_sha256": "f30b3ad76cb964ab5d756f0cc37e907299b6aa80f1b48a63795e32763a1f1cd8",
       "how_to_use": "Read the three-set counterexample, then reproduce the finite four-reviewer enumeration with the supplied pseudocode.",
       "limits": "Elementary synthetic set intersection, not production eligibility rates or a deployed coordination service."
     },
@@ -61,6 +63,8 @@
       "kind": "reproducible_guide",
       "question": "Do public AI-tool discovery endpoints actually return the intended documents?",
       "url": "https://github.com/robertwmccarty/robertwmccarty-caelum/blob/main/guides/verify-ai-tool-discovery.md",
+      "source_url": "https://raw.githubusercontent.com/robertwmccarty/robertwmccarty-caelum/65c1d9f57b2861f85b8338ba17a0a1916c0b10b0/guides/verify-ai-tool-discovery.md",
+      "source_sha256": "4cdca8c133a8cbfffa65fc742b3e372cb298941c90ab66f3aea22fe1db66ddef",
       "how_to_use": "Follow the read-only HTTP, content type, missing route and exact inventory comparisons on the public site you own or are authorized to inspect.",
       "limits": "Checks discovery document delivery, not search indexing, model citations, rankings or real visitor acquisition."
     },
