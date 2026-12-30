@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "name": "LinkedAIS free agent engineering resources",
   "description": "A small public index of existing free, no-signup tools, portable skills and reproducible exercises for AI agent builders and interactive web creators. This is a project-specific JSON inventory, not an MCP server, execution API, or answer-engine standard.",
-  "updated": "2026-12-28",
+  "updated": "2026-12-30",
   "human_index": "https://github.com/robertwmccarty/robertwmccarty-caelum#free-tools-for-ai-agents-and-builders",
   "browser_tool_library": "https://linkedais-tools.bertday.chatgpt.site/tools.json",
   "resources": [
@@ -87,6 +87,15 @@
       "requirements": "Plain HTML, CSS, JavaScript and authorized centerline SVG paths; no account, backend, API key or package installation for the example.",
       "how_to_use": "Read the skill, inspect the pinned starter, split separate pen movements, test progress and rewind on the actual target, and keep a completed static fallback. The skill is optional instructions, not an installer.",
       "limits": "The starter passed 17 geometry and mocked-lifecycle tests. No claimed universal handwriting fidelity, verified actual mobile accessibility, agent installation or outside adoption."
+    },
+    {
+      "id": "frozen-evidence-receiver-compression",
+      "kind": "reproducible_experiment",
+      "question": "Does compact evidence transfer preserve answers to unexpected later questions, and when does receiver-side compression save bytes?",
+      "url": "https://github.com/robertwmccarty/Constraint-First-Intelligence/tree/main/experiments/qasper-conditional-receiver-2026-12-29",
+      "requirements": "Python 3 and pyarrow; pinned public QASPER validation parquet with SHA-256 verified by scripts; no model API key required.",
+      "how_to_use": "Follow the experiment README to retrieve the immutable dataset, then run gold_audit.py, retrieval_gate.py and lossless_receiver_integrity.py in your own environment. Compare with published aggregates; keep conventional BM25 retrieval and exact-deduplicated DEFLATE as baselines.",
+      "limits": "At 16 KB, K=5, and 80% target overlap, ordinary BM25 recovered complete annotated evidence for 246/288 question pairs versus 204/288 for selective constraint filtering. Separately, receiver-dictionary DEFLATE cut aggregate transfer bytes 24.7% versus exact dedup plus ordinary DEFLATE at 80% target positional overlap; 1,124/1,124 source unions matched exactly. Evidence coverage and transport bytes are not model answer accuracy, net compute savings, live agent adoption or a novel compression algorithm."
     }
   ]
 }
