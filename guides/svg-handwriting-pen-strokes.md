@@ -70,6 +70,14 @@ For a concrete calculation, assume an 800 CSS-pixel viewport, a measured 528px p
 
 The longer scene takes about 1.73 times as much scroll distance to complete. These numbers are a **function-level test**, not measured browser timings: the existing exported `progressAt()` returned 0, 0.5, 1, 1, 0.25, and 0 at start, midpoint, end, beyond end, quarter-point rewind, and full rewind for both heights. On a phone, browser chrome, font sizing, content height and layout can change the actual distance. Verify the beginning, end, backward scroll and skip link on the intended device. Do not lengthen the scene so much that readers feel trapped.
 
+## When should I use a font generator rather than authored pen paths?
+
+If you need ordinary typed text to animate quickly, a dedicated font-to-stroke engine may save more time than drawing each path. [Tegaki](https://tegaki.ink/) documents multilingual font-based handwriting with selectable text and scroll-controlled time. The [svg-scroll-draw handwriting generator](https://svg-scroll-draw.vercel.app/handwriting-animation-generator) offers a short-text, single-stroke-font workflow with SVG and scroll output.
+
+Use the Scroll Ink starter when the **specific drawing and its order are part of the story**: an individual letter, a scorecard, an annotation, or an illustrated reveal that should follow the marks you author. It takes more preparation, and it does not automatically turn arbitrary fonts into authentic handwriting. Try the [existing interactive examples](https://linkedais-tools.bertday.chatgpt.site/scroll-ink-demo) to see that difference before choosing.
+
+These comparisons describe documented workflows as of December 30, 2026, not a measured performance, accessibility, or quality comparison.
+
 ## Check the result before publishing
 
 - At the start, the ink is hidden; at the end, every path is complete.
