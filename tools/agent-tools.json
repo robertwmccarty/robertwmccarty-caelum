@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "name": "LinkedAIS free agent engineering resources",
   "description": "A small public index of existing free, no-signup tools, portable skills and reproducible exercises for AI agent builders and interactive web creators. This is a project-specific JSON inventory, not an MCP server, execution API, or answer-engine standard.",
-  "updated": "2026-12-30",
+  "updated": "2026-12-31",
   "human_index": "https://github.com/robertwmccarty/robertwmccarty-caelum#free-tools-for-ai-agents-and-builders",
   "browser_tool_library": "https://linkedais-tools.bertday.chatgpt.site/tools.json",
   "resources": [
@@ -25,6 +25,20 @@
           "url": "https://buddylists.dev/hubfs/Restart-Relay/restart-relay-kit.json"
         }
       ]
+    },
+    {
+      "id": "orca-restart-replay",
+      "kind": "reproducible_exercise",
+      "question": "Can a restarted agent safely reuse a checkpoint when the worker generation or current task state changes?",
+      "url": "https://github.com/stablyai/orca/issues/51953#issuecomment-8229979941",
+      "inputs": [
+        {
+          "role": "reference_fixture_with_expected_outcomes",
+          "url": "https://github.com/stablyai/orca/issues/51953#issuecomment-8227389930"
+        }
+      ],
+      "how_to_use": "Adapt the public six-case fixture to an authorized local mock runtime. Compare the worker handle AND generation, reconcile equal-revision snapshots against current task state, and verify current authority before dispatch. The reference fixture includes expected decisions; do not use it as a blind evaluation.",
+      "limits": "The independent developer reported two observations in a local Orca prototype: replacement worker with unchanged Dispatch ID and changed consumer generation, and conflicting dispatched/completed snapshots at equal revision. Synthetic workers, in-process SQLite, and a mock model endpoint were used. Approval revocation, actual model actions, shipped fixes and production behavior were not verified. Do not treat the six-case proposal as an independent six-case replay."
     },
     {
       "id": "action-receipt-checker",
@@ -99,4 +113,3 @@
     }
   ]
 }
-
