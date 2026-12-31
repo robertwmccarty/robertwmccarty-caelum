@@ -53,6 +53,17 @@
       "limits": "Structural consistency only; optional strict matching of attempt IDs does not independently establish their provenance, receipt authenticity, authority or live readback. Preserve the logical ID on true retries and use a distinct logical ID for new operations."
     },
     {
+      "id": "signed-receipt-context-binding",
+      "kind": "reproducible_guide",
+      "question": "Can a valid digital signature still hide a stale attempt, changed target, or receipt without an external effect?",
+      "url": "https://github.com/robertwmccarty/robertwmccarty-caelum/blob/main/guides/verify-signed-agent-receipts.md",
+      "source_url": "https://raw.githubusercontent.com/robertwmccarty/robertwmccarty-caelum/65e7599cb2aeba2c28846e637a800f89e22a792f/guides/verify-signed-agent-receipts.md",
+      "source_sha256": "943af14ea8f99261ab05ee6f490957e9e6762035d0c9f529261711262bbfd3e3",
+      "requirements": "Node.js 20 or later; standard library only, no account, API key, package install or existing signing key.",
+      "how_to_use": "Inspect the pinned guide and its fictional code; save the example as check.cjs and run node check.cjs. Compare payload-only signing with versioned full-envelope checks; require independently established signer, expected target and current attempt. Read the linked external-effect examples separately.",
+      "limits": "Two recorded local runs each passed 11 synthetic assertions. Neither a valid signature nor a successful receipt establishes current authorization or a new external effect. The guide describes separately reported external synthetic results, not our reproduction, adoption or a production security verifier."
+    },
+    {
       "id": "computeproof",
       "kind": "offline_cli",
       "question": "Can deterministic work be reused without changing its scoped result?",
