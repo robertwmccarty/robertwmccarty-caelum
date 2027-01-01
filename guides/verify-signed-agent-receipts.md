@@ -105,6 +105,25 @@ This is not merely a hypothetical distinction. In [Paseo issue #9297](https://gi
 
 That fix does not establish general crash recovery, permission revalidation, or exactly-once external effects. A broader [delivery-status and recovery proposal, PR #9548](https://github.com/getpaseo/paseo/pull/9548), remained open and unmerged when checked on December 31, 2026; its own verification notes still leave native/live-provider QA open. An unavailable lookup is not evidence of non-delivery. A message ID or a matching receipt cannot substitute for trustworthy receipt provenance, current authorization, or an independently observed target effect.
 
+## Can a green test run prove that the requested checks actually ran?
+
+Not on its own. Check the independently expected test selection against the observed, completed cases; a process exit code, a green badge, or a count alone is not enough.
+
+Two public engineering reports illustrate different failure boundaries. [Hermes issue #144150](https://github.com/NousResearch/hermes-agent/issues/144150) describes a no-command verification run that reported success and cleared pending verification; the issue includes a candidate fix and a separate contributor's reported reproduction, not evidence of a deployed fix. [Microsoft TestFX's December 26 decision record](https://github.com/microsoft/testfx/blob/main/docs/decisions/skipped-tests-pass-rate.md) distinguishes legitimately inapplicable tests from tests that should have run but could not, and explains why removing all skipped results would conceal evidence. Its described change is documentation-only.
+
+For a required four-case gate, our existing [offline receipt checker](../tools/check_action_receipts.py) was independently exercised on six synthetic cases on January 1, 2027:
+
+| Planned and reported cases | Actual checker result |
+| --- | --- |
+| All four expected case IDs completed | MATCH |
+| Four planned, no reported receipts | MISMATCH |
+| Empty plan and receipt list | INVALID |
+| Four planned, all skipped | MISMATCH |
+| Four receipts, one wrong case ID | MISMATCH |
+| Four planned, only three receipts | MISMATCH |
+
+The checker also passed its 30 existing self-tests at [the existing checker](../tools/check_action_receipts.py). The test uses fictional operation IDs and no provider calls. A match verifies supplied record structure, not whether a runner actually executed the tests. Freeze the required case IDs and applicability policy before the run; obtain actual runner evidence independently. An intentionally inapplicable case belongs in a separate recorded category, not a counted pass. Keep a gate open when evidence is missing. The same distinction applies to an agent claiming it completed a batch of customer or infrastructure actions.
+
 ## Related free checks
 
 Use the [offline action receipt checker](../tools/check_action_receipts.py) to compare supplied plan and receipt rows, including attempt IDs. It does not authenticate receipts. Try the [Restart Relay grader](https://buddylists.dev/restart-relay#agent-grader) for eight fictional approval-change and retry cases. Separate participant inputs and evaluator materials when evaluating agents.
