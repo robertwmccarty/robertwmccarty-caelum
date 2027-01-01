@@ -40,6 +40,8 @@ Agents and developers can also read the [machine-readable resource inventory (di
 
 **[Verify a signed agent action receipt](./guides/verify-signed-agent-receipts.md)** — Run a dependency-free Ed25519 demonstration of why a signature over a payload does not bind the operation, target, attempt or completion status. Eleven local assertions cover context binding and fail-closed checks. This is a fictional exercise, not a production verifier or proof of external execution.
 
+**[Verify an old signed receipt after its issuer changes keys](https://github.com/robertwmccarty/buddylists-teleport#verify-a-historical-receipt-after-an-issuer-rotates-keys)** — Copy a synthetic test receipt and run four offline CLI checks: embedded key only, independently supplied historical key, different key, and strict mode without a key. The January 1 tests distinguish signature integrity from independently established key trust. The example answers [a developer’s public question about historical key selection](https://github.com/Circadian-agent/agent-collective/issues/1#issuecomment-7778877358); it does not establish a real issuer’s key history, identity, or consent. [Offline Node/Python verifier tests (37 total)](https://github.com/robertwmccarty/buddylists-teleport/actions/runs/53126113818).
+
 ## Engineering contributions
 
 | Project | What I contributed | Status |
