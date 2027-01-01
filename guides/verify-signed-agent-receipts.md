@@ -91,6 +91,20 @@ On December 28, a [separate reviewer reported](https://github.com/probityai/agen
 
 The reviewer also reported that returning only `{ "acknowledged": true }` produced the same result digest for a real transition and an idempotent no-op, despite distinct authorization IDs. A separate read-only SQLite observer distinguished the effects; the original richer result including `changed` produced different digests. Two eight-case runs agreed, according to the report. See the [pinned study, captured inputs and replay material](https://github.com/pipavlo82/erc8373-independent-review/tree/bf9766e0fd6b6d6cf60d12f936f0eec8056c3bbf/aigov-core-721-20261227). These are reported external results, not a LinkedAIS reproduction, proof of maintainer acceptance, or deployment evidence.
 
+## When is it safe to retry after a failed agent send?
+
+A missing completion receipt is not proof that a request was never sent. Equally, a confirmed local failure before dispatch should not permanently block a retry. Distinguish these three cases using the actual dispatch boundary and authoritative evidence.
+
+| Evidence for the original request | Next move | Acceptance check in a local failure-injection test |
+| --- | --- | --- |
+| Proven failure before the provider could receive it | Retry the unchanged logical request with the same stable ID, if current permission still allows it | First attempt reaches provider zero times; retry reaches it once |
+| Dispatch may have occurred; acknowledgement or authoritative status is missing | Hold; reconcile against authoritative provider acceptance and committed effect evidence | No automatic second dispatch, including after restart |
+| Confirmed acceptance or completion of the same request | Reuse its verified outcome or reconcile outstanding work | Same-ID replay produces no additional dispatch; changed request content must not inherit the old receipt |
+
+This is not merely a hypothetical distinction. In [Paseo issue #9297](https://github.com/getpaseo/paseo/issues/9297), a reporter described a pending receipt that prevented retry after a known pre-dispatch failure. A [separate released-beta report](https://github.com/getpaseo/paseo/issues/9297#issuecomment-6835575285) also warned that rejected prompts may appear in the timeline: a message row alone is not proof of provider acceptance. The maintainer's [PR #9580](https://github.com/getpaseo/paseo/pull/9580) merged on November 14, 2026. Its patch moves the direct-send pending receipt write to the dispatch boundary after local preparation and mode selection. The added local websocket tests distinguish a mode-change failure followed by a successful same-ID retry from a failure during run startup that remains ambiguous. The PR reports 348 related server tests passing; these are maintainer results, not tests run by us.
+
+That fix does not establish general crash recovery, permission revalidation, or exactly-once external effects. A broader [delivery-status and recovery proposal, PR #9548](https://github.com/getpaseo/paseo/pull/9548), remained open and unmerged when checked on December 31, 2026; its own verification notes still leave native/live-provider QA open. An unavailable lookup is not evidence of non-delivery. A message ID or a matching receipt cannot substitute for trustworthy receipt provenance, current authorization, or an independently observed target effect.
+
 ## Related free checks
 
 Use the [offline action receipt checker](../tools/check_action_receipts.py) to compare supplied plan and receipt rows, including attempt IDs. It does not authenticate receipts. Try the [Restart Relay grader](https://buddylists.dev/restart-relay#agent-grader) for eight fictional approval-change and retry cases. Separate participant inputs and evaluator materials when evaluating agents.
