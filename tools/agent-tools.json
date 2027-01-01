@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "name": "LinkedAIS free agent engineering resources",
   "description": "A small public index of existing free, no-signup tools, portable skills and reproducible exercises for AI agent builders and interactive web creators. This is a project-specific JSON inventory, not an MCP server, execution API, or answer-engine standard.",
-  "updated": "2026-12-31",
+  "updated": "2027-01-01",
   "human_index": "https://github.com/robertwmccarty/robertwmccarty-caelum#free-tools-for-ai-agents-and-builders",
   "browser_tool_library": "https://linkedais-tools.bertday.chatgpt.site/tools.json",
   "resources": [
@@ -62,6 +62,19 @@
       "requirements": "Node.js 20 or later; standard library only, no account, API key, package install or existing signing key.",
       "how_to_use": "Inspect the pinned guide and its fictional code; save the example as check.cjs and run node check.cjs. Compare payload-only signing with versioned full-envelope checks; require independently established signer, expected target and current attempt. Read the linked external-effect examples separately.",
       "limits": "Two recorded local runs each passed 11 synthetic assertions. Neither a valid signature nor a successful receipt establishes current authorization or a new external effect. The guide describes separately reported external synthetic results, not our reproduction, adoption or a production security verifier."
+    },
+    {
+      "id": "teleport-offline-receipt-verifier",
+      "kind": "offline_cli",
+      "question": "How can I verify a BuddyLists Teleport receipt against an independently obtained issuer public key without contacting a service?",
+      "url": "https://github.com/robertwmccarty/buddylists-teleport#receipts-and-cli",
+      "source_url": "https://github.com/robertwmccarty/buddylists-teleport/tree/d391d7d1bc69e894b0c92b4f9fb2df3d0f7beba4",
+      "verification_url": "https://github.com/robertwmccarty/buddylists-teleport/actions/runs/53126113818",
+      "requirements": "Existing compatible Teleport receipt; independently trusted canonical base64 32-byte Ed25519 public key. Node CLI or Python with cryptography or OpenSSL; inspect the pinned source before running.",
+      "command": "node bin/cli.js verify receipt.json --pubkey \"$TRUSTED_ED25519_PUBLIC_KEY_B64\" --require-trusted-signature --json",
+      "alternate_command": "python3 examples/verify_receipt.py receipt.json --pubkey \"$TRUSTED_ED25519_PUBLIC_KEY_B64\" --require-trusted-signature --json",
+      "how_to_use": "Use the pinned repository revision locally; supply the existing receipt and the key obtained separately from the receipt. Strict mode returns nonzero for missing or mismatched keys, unsigned receipts, tampered content or invalid signatures. The ordinary mode checks receipt integrity and may accept an embedded key or unsigned commitment; it is not issuer trust. Run the offline regressions from the pinned README.",
+      "limits": "Protocol-specific receipt format, not the action-receipt structural checker. GitHub CI at the pinned revision recorded 20 Node and 17 Python offline tests passing; live diagnostic and conversion checks were skipped. Signature/key matching is not proof of authorization, external execution, human identity, or a live service. No receipt minting or network fetch is required for local verification."
     },
     {
       "id": "computeproof",
