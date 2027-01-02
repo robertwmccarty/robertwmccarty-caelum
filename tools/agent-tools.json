@@ -55,13 +55,13 @@
     {
       "id": "signed-receipt-context-binding",
       "kind": "reproducible_guide",
-      "question": "Can a valid digital signature still hide a stale attempt, changed target, or receipt without an external effect?",
+      "question": "Can a valid signature or green result hide a stale attempt, uncertain dispatch, or missing external effect?",
       "url": "https://github.com/robertwmccarty/robertwmccarty-caelum/blob/main/guides/verify-signed-agent-receipts.md",
-      "source_url": "https://raw.githubusercontent.com/robertwmccarty/robertwmccarty-caelum/65e7599cb2aeba2c28846e637a800f89e22a792f/guides/verify-signed-agent-receipts.md",
-      "source_sha256": "943af14ea8f99261ab05ee6f490957e9e6762035d0c9f529261711262bbfd3e3",
+      "source_url": "https://raw.githubusercontent.com/robertwmccarty/robertwmccarty-caelum/cc8f9fc4c123280da5f6c5d44334e7cd92ab114a/guides/verify-signed-agent-receipts.md",
+      "source_sha256": "9c8ddb96734affd850dbf7c78cfae1f25ab8e165ad2a008a5430e63ac0b67bc5",
       "requirements": "Node.js 20 or later; standard library only, no account, API key, package install or existing signing key.",
-      "how_to_use": "Inspect the pinned guide and its fictional code; save the example as check.cjs and run node check.cjs. Compare payload-only signing with versioned full-envelope checks; require independently established signer, expected target and current attempt. Read the linked external-effect examples separately.",
-      "limits": "Two recorded local runs each passed 11 synthetic assertions. Neither a valid signature nor a successful receipt establishes current authorization or a new external effect. The guide describes separately reported external synthetic results, not our reproduction, adoption or a production security verifier."
+      "how_to_use": "Inspect the pinned guide and its fictional code; save the example as check.cjs and run node check.cjs. Compare payload-only signing with versioned full-envelope checks; require independently established signer, expected target and current attempt. Read the linked external-effect examples separately. The same pinned guide includes boundary cases for safe retries after failed sends and six synthetic checks for missing, skipped or incorrect test receipts. Use an independently frozen test plan and authoritative dispatch/effect evidence; distinguish local pre-dispatch failure from uncertain delivery.",
+      "limits": "Two recorded local runs each passed 11 synthetic assertions. Neither a valid signature nor a successful receipt establishes current authorization or a new external effect. The guide describes separately reported external synthetic results, not our reproduction, adoption or a production security verifier. The retry discussion cites reported upstream tests; the separate six-case receipt check is structural, not actual test execution or crash recovery."
     },
     {
       "id": "teleport-offline-receipt-verifier",
