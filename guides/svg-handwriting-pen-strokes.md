@@ -80,6 +80,14 @@ Use the Scroll Ink starter when the **specific drawing and its order are part of
 
 These comparisons describe documented workflows as of December 30, 2026, not a measured performance, accessibility, or quality comparison.
 
+## How do I make two scroll-to-write scenes animate independently?
+
+Duplicate the whole `[data-scroll-ink]` section, rather than putting both notes into one section. Give each section its own `.ink-lock`, ordered SVG paths, unique section ID, and an ordinary text transcript with a unique ID. Point each skip link to the corresponding transcript. Keep the script included once.
+
+The starter already measures the paths **per section** and calculates progress from that section's position, not the document's total scroll percentage. For two notes with 60-unit and 20-unit strokes, at 50% of the first note the dash offsets are approximately `20, 20`, while the second note can still be untouched at `60, 20`. Later the first can be complete at `0, 0` while the second is halfway. Scrolling back through the second does not force the first to rewind.
+
+An eight-case JavaScript check against the [existing source](../scroll-ink/scroll-ink.js) used simulated section geometry, path lengths, motion preference and intersection callbacks. Both scenes initialized independently; an invalid zero-length scene was skipped; the independent advance and rewind values matched within a numerical tolerance; reduced motion restored both static scenes; re-enabling redrew them; and an offscreen scene updated when it reentered. This was a simulated DOM/geometry test, not a rendered mobile browser, assistive-technology or performance test. Test the real layout, scroll jumps, unique IDs and skip links on the devices your readers use.
+
 ## Check the result before publishing
 
 - At the start, the ink is hidden; at the end, every path is complete.
