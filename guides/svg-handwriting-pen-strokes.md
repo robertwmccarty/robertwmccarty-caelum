@@ -1,4 +1,6 @@
-# How to make SVG handwriting follow the pen stroke as you scroll
+# Scroll Ink by LinkedAIS: make SVG handwriting follow the pen strokes on scroll
+
+**Scroll Ink** is LinkedAIS's free, MIT-licensed starter for drawing your own SVG handwriting and illustrations as the reader scrolls, then rewinding the same strokes on upward scroll. [Try the interactive examples](https://linkedais-tools.bertday.chatgpt.site/scroll-ink-demo) or [download the existing seven-file starter](https://linkedais-tools.bertday.chatgpt.site/scroll-ink-starter.zip). It uses authored centerline paths in pen order, not word-opacity fades or a typed-text-to-font generator. No framework, account or server is required for the starter.
 
 A scroll-to-write effect should advance along the pen's route, not wipe a finished word from left to right. Use **one SVG path element per continuous pen stroke**, in the order the pen would actually move. Reveal each path by its length, then begin the next. A new pen position is a separate path, even when it belongs to the same letter.
 
